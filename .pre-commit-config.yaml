@@ -1,0 +1,14 @@
+# Hooks run before every commit; a failing hook blocks the commit
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0          # pinned version; run `uv run pre-commit autoupdate` to bump it
+    hooks:
+      - id: ruff         # linter (auto-fixes simple issues)
+        args: [--fix]
+      - id: ruff-format  # code formatter
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files   # stops big data files entering Git
+        args: [--maxkb=500]
+      - id: detect-private-key        # catches pasted private keys
