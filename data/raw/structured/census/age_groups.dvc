@@ -1,0 +1,6 @@
+outs:
+- md5: cc8ee4018d8a18b1be76d6e10a5dd47b.dir
+  size: 3362304
+  nfiles: 16
+  hash: md5
+  path: age_groups

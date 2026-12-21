@@ -1,0 +1,6 @@
+outs:
+- md5: d011468f001816625a0e88a90f03f024.dir
+  size: 168356689
+  nfiles: 1
+  hash: md5
+  path: geospatial

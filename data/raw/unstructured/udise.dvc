@@ -1,0 +1,6 @@
+outs:
+- md5: 39bdf149f54f92226e3e33a12e23e3a3.dir
+  size: 11233346
+  nfiles: 1
+  hash: md5
+  path: udise

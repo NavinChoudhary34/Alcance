@@ -1,0 +1,6 @@
+outs:
+- md5: 2cf57bb56e11998fcae3f7f9e987c734.dir
+  size: 117811902
+  nfiles: 15
+  hash: md5
+  path: StateReports

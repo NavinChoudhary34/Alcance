@@ -1,0 +1,6 @@
+outs:
+- md5: 178919c1a1c67a9610f255b4d21df77b.dir
+  size: 1334309
+  nfiles: 2
+  hash: md5
+  path: housing

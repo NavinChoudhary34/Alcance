@@ -1,0 +1,6 @@
+outs:
+- md5: 2fca230d30d668f3dd05cf7244cf62fe.dir
+  size: 96930313
+  nfiles: 9
+  hash: md5
+  path: DistReports

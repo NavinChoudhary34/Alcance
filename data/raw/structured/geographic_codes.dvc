@@ -1,0 +1,6 @@
+outs:
+- md5: b980bd3317bdcce41620c85e928dcddf.dir
+  size: 41905
+  nfiles: 2
+  hash: md5
+  path: geographic_codes
