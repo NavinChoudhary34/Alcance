@@ -1,0 +1,49 @@
+# Name shown in the Actions tab
+name: CI
+
+# Triggers: every pull request, and every push to main
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: this workflow may only read the repository
+permissions:
+  contents: read
+
+# If a newer run starts for the same branch, cancel the older one
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:                        # job name; branch protection will list it as "checks"
+    runs-on: ubuntu-latest       # a fresh Linux machine for every run
+    timeout-minutes: 10          # stop hung runs instead of waiting for hours
+    steps:
+      # 1. Download your repository onto the runner
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false   # don't leave the GitHub token on disk
+
+      # 2. Install uv and cache downloaded packages between runs
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      # 3. Install exactly what uv.lock says (also fetches the Python in .python-version);
+      #    --locked makes this step fail if pyproject.toml and uv.lock disagree
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # 4. Lint: likely bugs, unused imports, import order
+      - name: Lint
+        run: uv run ruff check .
+
+      # 5. Formatting: fails if any file isn't formatted (changes nothing)
+      - name: Format check
+        run: uv run ruff format --check .
+
+      # 6. Tests
+      - name: Tests
+        run: uv run pytest
