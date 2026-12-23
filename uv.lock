@@ -236,78 +236,102 @@ name = "alcance"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "cookiecutter" },
-    { name = "dvc", extra = ["s3"] },
-    { name = "evidently" },
     { name = "faker" },
     { name = "fastapi" },
     { name = "fastexcel" },
-    { name = "feast" },
     { name = "geopandas" },
-    { name = "huggingface-hub" },
-    { name = "ipykernel" },
-    { name = "jupyterlab" },
-    { name = "matplotlib" },
-    { name = "mlflow" },
     { name = "numpy" },
     { name = "openpyxl" },
     { name = "pandera" },
-    { name = "plotly" },
     { name = "polars" },
-    { name = "pre-commit" },
     { name = "pyarrow" },
     { name = "pydantic" },
     { name = "pymupdf" },
     { name = "pyproj" },
-    { name = "pytest" },
     { name = "python-dotenv" },
     { name = "rapidfuzz" },
     { name = "requests" },
-    { name = "ruff" },
     { name = "scikit-learn" },
-    { name = "seaborn" },
     { name = "shapely" },
+    { name = "xlrd" },
+]
+
+[package.dev-dependencies]
+data-tools = [
+    { name = "cookiecutter" },
+    { name = "dvc", extra = ["s3"] },
+]
+dev = [
+    { name = "pre-commit" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+mlops = [
+    { name = "evidently" },
+    { name = "feast" },
+    { name = "mlflow" },
+]
+nlp = [
+    { name = "huggingface-hub" },
     { name = "torch" },
     { name = "unstructured" },
-    { name = "xlrd" },
+]
+notebooks = [
+    { name = "ipykernel" },
+    { name = "jupyterlab" },
+    { name = "matplotlib" },
+    { name = "plotly" },
+    { name = "seaborn" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "cookiecutter", specifier = ">=2.7.1" },
-    { name = "dvc", extras = ["s3"], specifier = ">=3.67.1" },
-    { name = "evidently", specifier = ">=0.4.36" },
     { name = "faker", specifier = ">=40.69.0" },
     { name = "fastapi", specifier = ">=0.165.2" },
     { name = "fastexcel", specifier = ">=0.22.0" },
-    { name = "feast", specifier = ">=0.69.0" },
     { name = "geopandas", specifier = ">=1.2.1" },
-    { name = "huggingface-hub", specifier = ">=2.6.0" },
-    { name = "ipykernel", specifier = ">=7.4.0" },
-    { name = "jupyterlab", specifier = ">=4.6.7" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "mlflow", specifier = ">=3.18.1" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pandera", specifier = ">=0.36.0" },
-    { name = "plotly", specifier = ">=7.2.0" },
     { name = "polars", specifier = ">=2.2.0" },
-    { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pymupdf", specifier = ">=2.2" },
     { name = "pyproj", specifier = ">=3.8.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "rapidfuzz", specifier = ">=3.14.7" },
     { name = "requests", specifier = ">=2.34.2" },
-    { name = "ruff", specifier = ">=0.17.7" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
-    { name = "seaborn", specifier = ">=0.13.2" },
     { name = "shapely", specifier = ">=2.2.0" },
+    { name = "xlrd", specifier = ">=2.0.2" },
+]
+
+[package.metadata.requires-dev]
+data-tools = [
+    { name = "cookiecutter", specifier = ">=2.7.1" },
+    { name = "dvc", extras = ["s3"], specifier = ">=3.67.1" },
+]
+dev = [
+    { name = "pre-commit", specifier = ">=4.7.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.7" },
+]
+mlops = [
+    { name = "evidently", specifier = ">=0.4.36" },
+    { name = "feast", specifier = ">=0.69.0" },
+    { name = "mlflow", specifier = ">=3.18.1" },
+]
+nlp = [
+    { name = "huggingface-hub", specifier = ">=2.6.0" },
     { name = "torch", specifier = ">=2.15.0" },
     { name = "unstructured", specifier = ">=0.27.39" },
-    { name = "xlrd", specifier = ">=2.0.2" },
+]
+notebooks = [
+    { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "jupyterlab", specifier = ">=4.6.7" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "plotly", specifier = ">=7.2.0" },
+    { name = "seaborn", specifier = ">=0.13.2" },
 ]
 
 [[package]]

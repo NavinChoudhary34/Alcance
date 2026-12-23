@@ -1,7 +1,7 @@
 .PHONY: setup lint format test
 
 setup:    
-	uv sync
+	uv sync --all-groups
 	uv run pre-commit install
 
 lint:     
