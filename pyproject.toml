@@ -21,6 +21,7 @@ dependencies = [
     "polars>=2.2.0",           # main data processing library
     "pyarrow>=26.0.1",         # Parquet support
     "pydantic>=2.14.4",        # settings and API/agent schemas
+    "pydantic-settings>=2.16.4",
     "pymupdf>=2.2",            # PDF text extraction
     "pyproj>=3.8.0",           # map projections
     "python-dotenv>=1.2.4",    # load .env files
