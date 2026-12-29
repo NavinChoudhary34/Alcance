@@ -1,0 +1,174 @@
+# Data catalog: one [[dataset]] block per DVC-tracked source under data/raw.
+# TODO   = only you can fill this in (download page, download date).
+# CHECK  = I could not verify this from the files; confirm it before trusting it.
+# Dates are unquoted TOML dates (2026-12-09). retrieved_on may be left out until you know it.
+
+[[dataset]]
+id = "plfs_2025_person"
+name = "PLFS 2025 annual unit-level data, person file (CPERV1)"
+publisher = "MoSPI (National Sample Survey Office)"
+source_url = "TODO"
+reference_period = "2025"
+path = "data/raw/structured/plfs/annual_2025/CPERV1.csv"
+format = "csv"
+used_for = ["youth_master"]
+usage_notes = "Readme advises using unit-level data only for employment and unemployment indicators; used here only to build prototype segmentation features. Weight = MULT/100."
+terms_checked = false
+
+[[dataset]]
+id = "plfs_2025_household"
+name = "PLFS 2025 annual unit-level data, household file (CHHV1)"
+publisher = "MoSPI (National Sample Survey Office)"
+source_url = "TODO"
+reference_period = "2025"
+path = "data/raw/structured/plfs/annual_2025/CHHV1.csv"
+format = "csv"
+used_for = ["youth_master"]
+usage_notes = "Same data-use advice as the person file. Joined to persons on the PLFS sampling keys."
+terms_checked = false
+
+[[dataset]]
+id = "plfs_2025_documentation"
+name = "PLFS 2025 readme and data layout"
+publisher = "MoSPI (National Sample Survey Office)"
+source_url = "TODO"
+reference_period = "2025"
+path = "data/raw/structured/plfs/annual_2025/documentation"
+format = "docx, xlsx"
+used_for = ["youth_master"]
+usage_notes = "Describes columns, weights and how to identify district-level estimates (Bstrm). CHECK: the two files in this folder."
+terms_checked = false
+
+[[dataset]]
+id = "census2011_demographics"
+name = "Census 2011 district-level demographics table"
+publisher = "CHECK: Census of India 2011 (official table, or a community copy such as Kaggle?)"
+source_url = "TODO"
+reference_period = "2011"
+path = "data/raw/structured/census/demographics"
+format = "csv"
+used_for = ["district_master"]
+usage_notes = "Shares of literacy, SC/ST, workers, assets. 2011 values, not current. Provenance unverified until the source is confirmed."
+terms_checked = false
+
+[[dataset]]
+id = "census2011_housing"
+name = "Census 2011 houselisting (housing, amenities and assets), district level"
+publisher = "CHECK: Census of India 2011 (official table, or a community copy such as Kaggle?)"
+source_url = "TODO"
+reference_period = "2011"
+path = "data/raw/structured/census/housing"
+format = "csv"
+used_for = ["district_master"]
+usage_notes = "Total, rural and urban rows per district. Includes a column-name legend file."
+terms_checked = false
+
+[[dataset]]
+id = "census2011_age_groups"
+name = "Census 2011 table C-14: population by single and five-year age groups"
+publisher = "Office of the Registrar General and Census Commissioner, India"
+source_url = "TODO"
+reference_period = "2011"
+path = "data/raw/structured/census/age_groups"
+format = "xls"
+used_for = ["district_master"]
+usage_notes = "One workbook per state (15 target states) plus an all-India file. Used for youth counts and age-band shares."
+terms_checked = false
+
+[[dataset]]
+id = "census2011_languages"
+name = "Census 2011 table C-16: population by mother tongue"
+publisher = "Office of the Registrar General and Census Commissioner, India"
+source_url = "TODO"
+reference_period = "2011"
+path = "data/raw/structured/census/languages"
+format = "xlsx"
+used_for = ["district_master"]
+usage_notes = "CHECK: 15 files here; confirm they are the district-level files (STMT) for the 15 target states, not the town-level files."
+terms_checked = false
+
+[[dataset]]
+id = "geo_district_boundaries"
+name = "District boundaries (GeoJSON)"
+publisher = "CHECK: file name suggests the National Water Informatics Centre; confirm"
+source_url = "TODO"
+reference_period = "CHECK"
+path = "data/raw/geospatial"
+format = "geojson"
+used_for = ["district_master", "maps"]
+usage_notes = "Projected CRS (EPSG:7755); reproject before plotting and simplify before sending to the browser."
+terms_checked = false
+
+[[dataset]]
+id = "geo_admin_codes"
+name = "State and district code lookups"
+publisher = "CHECK: PLFS code lists (MoSPI) and LGD directory; confirm which two files are here"
+source_url = "TODO"
+reference_period = "CHECK"
+path = "data/raw/structured/geographic_codes"
+format = "xlsx"
+used_for = ["geo_crosswalk"]
+usage_notes = "Basis of the PLFS to LGD to Census 2011 district crosswalk."
+terms_checked = false
+
+[[dataset]]
+id = "nfhs6_fact_sheets"
+name = "NFHS-6 (2023-24) fact sheets"
+publisher = "International Institute for Population Sciences (IIPS) for MoHFW"
+source_url = "TODO"
+reference_period = "2023-24"
+path = "data/raw/unstructured/nfhs"
+format = "pdf"
+used_for = ["state_master", "rag_knowledge_base"]
+usage_notes = "CHECK: which single PDF is here (state fact sheets, West Bengal compendium, or an older NFHS-5 report). State-level indicators; provisional results."
+terms_checked = false
+
+[[dataset]]
+id = "niti_mpi_2023"
+name = "National Multidimensional Poverty Index 2023 report"
+publisher = "NITI Aayog"
+source_url = "TODO"
+reference_period = "2023"
+path = "data/raw/unstructured/niti_aayog"
+format = "pdf"
+used_for = ["district_master", "state_master", "rag_knowledge_base"]
+usage_notes = "District and state tables need extraction from the PDF. CHECK: survey years the estimates are based on."
+terms_checked = false
+
+[[dataset]]
+id = "nsdc_district_skill_gap"
+name = "NSDC district-wise skill gap studies"
+publisher = "National Skill Development Corporation (NSDC)"
+source_url = "TODO"
+reference_period = "CHECK: studies project 2012-17 and 2017-22; confirm publication years"
+retrieved_on = 2026-12-09
+path = "data/raw/unstructured/nsdc/DistReports"
+format = "pdf"
+used_for = ["rag_knowledge_base", "district_master"]
+usage_notes = "9 states only. Old studies; use as background and coverage flags, not as current demand."
+terms_checked = false
+
+[[dataset]]
+id = "nsdc_state_skill_stock"
+name = "NSDC 'Estimating the Skill Stock' state reports"
+publisher = "National Skill Development Corporation (NSDC)"
+source_url = "TODO"
+reference_period = "CHECK"
+retrieved_on = 2026-12-09
+path = "data/raw/unstructured/nsdc/StateReports"
+format = "pdf"
+used_for = ["rag_knowledge_base", "state_master"]
+usage_notes = "15 files including Assam and Telangana, which are outside the 15 target states (mark out of scope in configs, do not delete)."
+terms_checked = false
+
+[[dataset]]
+id = "udise_2025_26"
+name = "UDISE+ 2025-26 booklet"
+publisher = "CHECK: Ministry of Education (confirm department)"
+source_url = "TODO"
+reference_period = "2025-26"
+path = "data/raw/unstructured/udise"
+format = "pdf"
+used_for = ["state_master", "rag_knowledge_base"]
+usage_notes = "State-level tables only. Text layer read; low-text pages not yet inspected."
+terms_checked = false
