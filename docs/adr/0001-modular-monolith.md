@@ -1,4 +1,3 @@
-
 # ADR-0001: Modular monolith with resumable agent workflows
 
 ## Context

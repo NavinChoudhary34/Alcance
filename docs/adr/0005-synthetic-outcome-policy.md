@@ -1,8 +1,6 @@
-
 # ADR-0005: Synthetic outcome data policy
 
 - Status: Accepted (item 4 is Proposed; I will confirm it at S11 and S37)
-- Date: 2026-12-30
 
 ## Context
 
